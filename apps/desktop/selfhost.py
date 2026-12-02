@@ -242,7 +242,10 @@ def get_spotify_playlist_name(playlist_link: str) -> str:
         name = attributes.get("name") if isinstance(attributes, Mapping) else None
 
     if not isinstance(name, str) or not name.strip():
-        raise RuntimeError("SpotAPI did not return a playlist name")
+        name = f'Spotify playlist "{playlist_id}"'
+
+    if not isinstance(name, str) or not name.strip():
+        raise RuntimeError("SpotAPI could not get a playlist name")
 
     logger.info("Spotify playlist: '%s' (id=%s)", name.strip(), playlist_id)
     return name.strip()
